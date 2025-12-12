@@ -1,0 +1,137 @@
+# Desain Aplikasi Penjualan Online "Earliy.Snack"
+
+Saya akan membuat desain aplikasi untuk toko snack tradisional "Earliy.Snack" dengan fokus pada pengalaman pengguna dan antarmuka yang menarik menggunakan Bootstrap 5.
+
+## Struktur Folder
+```
+C:\xampp\htdocs\snack\
+├── assets/
+│   ├── img/ (berisi gambar produk)
+│   ├── css/ (file stylesheet tambahan)
+│   └── js/ (file JavaScript tambahan)
+├── admin/ (halaman admin)
+├── includes/ (file PHP untuk koneksi, fungsi, dll)
+└── index.php (halaman utama)
+```
+
+## Desain Halaman
+
+### 1. Halaman Utama (index.php)
+- **Header**: Logo toko dan navigasi (Beranda, Menu, Tentang, Kontak, Login Admin)
+- **Hero Section**: Gambar banner menarik dengan tagline toko
+- **Bagian Produk Unggulan**: Menampilkan 5 produk snack dengan gambar, nama, harga, dan tombol pesan
+- **Bagian Testimoni**: Ulasan dari pelanggan
+- **Footer**: Informasi kontak, jam operasional, dan media sosial
+
+### 2. Halaman Menu (menu.php)
+- Tampilan semua produk dengan grid layout
+- Filter berdasarkan kategori snack
+- Fitur pencarian produk
+- Setiap produk memiliki card dengan gambar, nama, harga, deskripsi singkat, dan tombol "Tambah ke Keranjang"
+
+### 3. Halaman Detail Produk (product-detail.php)
+- Gambar produk besar
+- Nama produk dan harga
+- Deskripsi lengkap produk
+- Form pemesanan (jumlah, catatan khusus)
+- Tombol "Tambah ke Keranjang"
+
+### 4. Halaman Keranjang (cart.php)
+- Daftar produk yang dipilih
+- Jumlah, harga satuan, dan total per item
+- Opsi mengubah jumlah atau menghapus item
+- Perhitungan total belanja
+- Form data pelanggan (nama, alamat, no telepon)
+- Tombol "Proses Pemesanan"
+
+### 5. Halaman Konfirmasi Pemesanan (order-confirmation.php)
+- Ringkasan pesanan
+- Detail pelanggan
+- Nomor pesanan yang unik
+- Instruksi pembayaran
+- Tombol "Kembali ke Beranda"
+
+### 6. Halaman Login Admin (admin/login.php)
+- Form login dengan username dan password
+- Validasi menggunakan MD5 encryption
+- Link lupa password (opsional)
+
+### 7. Dashboard Admin (admin/dashboard.php)
+- **Sidebar navigasi**: Dashboard, Kelola Produk, Kelola Pesanan, Laporan, Logout
+- **Panel overview**: Jumlah pesanan hari ini, pendapatan bulan ini, produk terlaris
+- **Grafik**: Statistik penjualan mingguan/bulanan
+- **Daftar pesanan terbaru**: 5-10 pesanan terbaru dengan status
+
+### 8. Halaman Kelola Produk (admin/products.php)
+- Tabel daftar produk dengan kolom: Gambar, Nama, Harga, Stok, Aksi
+- Tombol "Tambah Produk"
+- Fitur edit dan hapus untuk setiap produk
+- Form tambah/edit produk: Nama, Deskripsi, Harga, Stok, Upload Gambar
+
+### 9. Halaman Kelola Pesanan (admin/orders.php)
+- Tabel daftar pesanan dengan filter status
+- Kolom: No. Pesanan, Tanggal, Customer, Total, Status, Aksi
+- Opsi mengubah status pesanan (Baru, Diproses, Dikirim, Selesai, Batal)
+- Tombol untuk melihat detail pesanan
+
+### 10. Halaman Laporan (admin/reports.php)
+- Filter laporan berdasarkan periode (harian, mingguan, bulanan)
+- Tabel ringkasan penjualan
+- Grafik pendapatan dan jumlah transaksi
+- Opsi ekspor data (PDF/Excel)
+
+## Skema Warna
+- **Primary**: #E65100 (orange tua) - untuk aksen dan tombol
+- **Secondary**: #FF9800 (orange) - untuk highlight
+- **Background**: #FFF8F0 (krem sangat muda) - untuk latar
+- **Text**: #333333 (abu-abu gelap) - untuk teks utama
+
+## Tipografi
+- **Judul**: 'Pacifico' (font cursive untuk kesan tradisional)
+- **Teks**: 'Roboto' (font sans-serif mudah dibaca)
+
+## Komponen Bootstrap 5 yang Akan Digunakan
+- Navbar dengan dropdown
+- Cards untuk menampilkan produk
+- Modal untuk detail produk dan konfirmasi
+- Forms dengan validasi
+- Tables dengan pagination dan sorting
+- Carousel untuk banner
+- Grid system untuk layout responsif
+- Badges untuk notifikasi
+
+## Desain Database (MySQL - dbsnack)
+
+### Tabel Users (admin)
+- id (int, primary key, auto increment)
+- username (varchar)
+- password (varchar, encrypted dengan MD5)
+- fullname (varchar)
+- last_login (datetime)
+
+### Tabel Products
+- id (int, primary key, auto increment)
+- name (varchar)
+- description (text)
+- price (decimal)
+- image (varchar)
+- stock (int)
+- category (varchar)
+
+### Tabel Orders
+- id (int, primary key, auto increment)
+- order_number (varchar, unique)
+- customer_name (varchar)
+- customer_address (text)
+- customer_phone (varchar)
+- order_date (datetime)
+- total_amount (decimal)
+- status (enum: 'baru', 'diproses', 'dikirim', 'selesai', 'batal')
+
+### Tabel Order_Items
+- id (int, primary key, auto increment)
+- order_id (int, foreign key)
+- product_id (int, foreign key)
+- quantity (int)
+- price (decimal)
+- subtotal (decimal)
